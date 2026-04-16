@@ -1,0 +1,33 @@
+<odoo>
+
+    <!-- Expiry Check -->
+    <record id="cron_check_expiry" model="ir.cron">
+        <field name="name">Check Expiry</field>
+        <field name="model_id" ref="model_pharmacy_medicine"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_check_expiry()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+
+    <!-- Auto Reorder -->
+    <record id="cron_auto_reorder" model="ir.cron">
+        <field name="name">Auto Reorder</field>
+        <field name="model_id" ref="model_pharmacy_medicine"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_auto_reorder()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+
+    <!-- Cleanup -->
+    <record id="cron_cleanup" model="ir.cron">
+        <field name="name">Cleanup</field>
+        <field name="model_id" ref="model_pharmacy_medicine"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_cleanup()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,48 @@
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_cron_log_tree" model="ir.ui.view">
+        <field name="name">cron.log.tree</field>
+        <field name="model">pharmacy.cron.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="status"/>
+                <field name="execution_time"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_cron_log_form" model="ir.ui.view">
+        <field name="name">cron.log.form</field>
+        <field name="model">pharmacy.cron.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="status"/>
+                        <field name="execution_time"/>
+                        <field name="message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_cron_log" model="ir.actions.act_window">
+        <field name="name">Cron Dashboard</field>
+        <field name="res_model">pharmacy.cron.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_cron_dashboard"
+              name="Cron Dashboard"
+              parent="menu_pharmacy_root"
+              action="action_cron_log"/>
+
+</odoo>
