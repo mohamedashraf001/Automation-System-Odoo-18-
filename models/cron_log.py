@@ -5,7 +5,7 @@ class CronLog(models.Model):
     _description = 'Cron Logs'
     _order = 'execution_time desc'
 
-    name = fields.Char()  # اسم الكرون
+    name = fields.Char()
     status = fields.Selection([
         ('success', 'Success'),
         ('failed', 'Failed')
